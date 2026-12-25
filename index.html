@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Companion</title>
+  <style>
+    /* Theme colours: change them here and the whole page updates */
+    :root {
+      --blue-light: #e3f2fd;
+      --blue: #a9d6f5;
+      --pink-light: #fde8f1;
+      --pink: #f7bcd5;
+      --text: #2b2d42;
+      --muted: #5f637a;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--blue-light), var(--pink-light));
+      background-attachment: fixed;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Navigation bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 28px;
+      background: linear-gradient(90deg, var(--blue), var(--pink));
+    }
+    .logo { font-size: 1.35rem; font-weight: 700; }
+
+    /* Page layout: sidebar on the left, content on the right */
+    .layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .sidebar {
+      align-self: start;
+      position: sticky;
+      top: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px;
+      background: var(--white);
+      border-radius: 16px;
+    }
+    .sidebar a { padding: 10px 12px; border-radius: 10px; }
+    .sidebar a:hover, .sidebar a:focus { background: var(--blue-light); }
+    .sidebar a.active { background: var(--pink-light); font-weight: 600; }
+
+    main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+    section { scroll-margin-top: 84px; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.15rem; margin-bottom: 12px; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(80, 90, 140, 0.08);
+    }
+
+    /* Summary boxes */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+    }
+    .stat { border-radius: 16px; padding: 18px; background: var(--blue); }
+    .stat:nth-child(even) { background: var(--pink); }
+    .stat strong { display: block; font-size: 2rem; }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--blue-light); }
+    th { background: var(--blue-light); }
+
+    ul { list-style: none; }
+    .deadlines li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--pink-light);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      background: var(--blue-light);
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .badge.warning { background: var(--pink); font-weight: 600; }
+
+    /* Module cards */
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .modules .card { border-top: 6px solid var(--blue); }
+    .modules .card:nth-child(even) { border-top-color: var(--pink); }
+
+    footer { text-align: center; padding: 20px; color: var(--muted); }
+
+    /* Phones and small tablets */
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar { position: static; flex-direction: row; flex-wrap: wrap; }
+      .two-columns { grid-template-columns: 1fr; }
+      .navbar { padding: 12px 16px; }
+      section { scroll-margin-top: 70px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#dashboard" class="logo">🎓 Campus Companion</a>
+    <span>Hello, Student</span>
+  </header>
+
+  <div class="layout">
+
+    <nav class="sidebar" aria-label="Main menu">
+      <a href="#dashboard" class="active">Dashboard</a>
+      <a href="#schedule">Timetable</a>
+      <a href="#attendance">Attendance</a>
+      <a href="#modules">Marks</a>
+      <a href="#modules">Assignments</a>
+      <a href="#modules">Exam Calendar</a>
+      <a href="#modules">Study Planner</a>
+    </nav>
+
+    <main>
+
+      <section id="dashboard">
+        <h1>My Dashboard</h1>
+        <p class="muted">Your college life at a glance (sample data)</p>
+      </section>
+
+      <section class="stats" aria-label="Summary">
+        <div class="stat">Overall attendance <strong>83.3%</strong></div>
+        <div class="stat">Pending assignments <strong>3</strong></div>
+        <div class="stat">Upcoming exams <strong>2</strong></div>
+        <div class="stat">Completed tasks <strong>12</strong></div>
+      </section>
+
+      <div class="two-columns">
+        <section id="schedule" class="card">
+          <h2>Today's schedule</h2>
+          <table>
+            <thead>
+              <tr><th>Time</th><th>Subject</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>9:00 AM</td><td>Mathematics</td></tr>
+              <tr><td>11:00 AM</td><td>Physics</td></tr>
+              <tr><td>1:00 PM</td><td>Programming</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <h2>Upcoming deadlines</h2>
+          <ul class="deadlines">
+            <li>Chemistry assignment <span class="badge">27 Dec</span></li>
+            <li>OOP practical <span class="badge">29 Dec</span></li>
+            <li>Mathematics exam <span class="badge">3 Jan</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <section id="attendance" class="card">
+        <h2>Attendance (target: 75%)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Subject</th><th>Attended</th><th>Total</th><th>Attendance</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Mathematics</td><td>32</td><td>36</td><td>88.9%</td><td><span class="badge">Can miss 6</span></td></tr>
+              <tr><td>Physics</td><td>25</td><td>32</td><td>78.1%</td><td><span class="badge">Can miss 1</span></td></tr>
+              <tr><td>Chemistry</td><td>28</td><td>30</td><td>93.3%</td><td><span class="badge">Can miss 7</span></td></tr>
+              <tr><td>OOP</td><td>20</td><td>28</td><td>71.4%</td><td><span class="badge warning">Attend next 4</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="modules">
+        <h2>More tools (coming soon)</h2>
+        <div class="modules">
+          <article class="card"><h2>📊 Marks Tracker</h2><p class="muted">Record scores and see grades and averages.</p></article>
+          <article class="card"><h2>📝 Assignments</h2><p class="muted">Track deadlines as Pending, In progress or Submitted.</p></article>
+          <article class="card"><h2>📅 Exam Calendar</h2><p class="muted">See exam dates, countdowns and checklists.</p></article>
+          <article class="card"><h2>⏱️ Study Planner</h2><p class="muted">Set goals, log study hours and use a Pomodoro timer.</p></article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>Campus Companion · A student academic management platform</footer>
+
+</body>
+</html>
